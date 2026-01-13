@@ -10,7 +10,7 @@
 #include <sensor_msgs/PointCloud2.h>
 #include <pcl_conversions/pcl_conversions.h>
 #include "dataset_io.h"
-#include "sophus/se3.h"
+#include "sophus/se3.hpp"
 #include "SiftGPU.h"
 #include <sqlite3.h>
 #include <sstream>
@@ -101,11 +101,11 @@ public:
         double* u, double* v, double* Zc) const;
 
     std::vector<double> images_ids_;
-    std::vector<Sophus::SE3> poses_before_;
-    std::vector<Sophus::SE3> poses_;  // 当前使用的相机位姿（同步/优化后）
+    std::vector<Sophus::SE3d> poses_before_;
+    std::vector<Sophus::SE3d> poses_;  // 当前使用的相机位姿（同步/优化后）
 
     std::vector<std::pair<double, double>> image_pairs_;
-    std::vector<std::pair<Sophus::SE3, Sophus::SE3>> pose_pairs_;
+    std::vector<std::pair<Sophus::SE3d, Sophus::SE3d>> pose_pairs_;
     pcl::PointCloud<pcl::PointXYZRGB>::Ptr pub_cloud_, pub_cloud_b_;
 
     std::vector<std::vector<sift::Keypoint>> all_keypoints_; // 存储所有图像的特征点

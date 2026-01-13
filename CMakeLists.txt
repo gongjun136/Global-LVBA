@@ -32,7 +32,8 @@ find_package(OpenCV REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(Ceres REQUIRED)
 
-set(Sophus_LIBRARIES libSophus.so)
+# set(Sophus_LIBRARIES libSophus.so)
+set(Sophus_LIBRARIES Sophus::Sophus)
 
 catkin_package(
   INCLUDE_DIRS include

@@ -325,11 +325,11 @@ void LvbaSystem::updateCameraPosesFromLidar()
             continue;
         }
 
-        Sophus::SE3 T_opt(lidar_opt[idx].R, lidar_opt[idx].p);
-        Sophus::SE3 T_orig(lidar_orig[idx].R, lidar_orig[idx].p);
-        Sophus::SE3 T_delta = T_opt * T_orig.inverse();
+        Sophus::SE3d T_opt(lidar_opt[idx].R, lidar_opt[idx].p);
+        Sophus::SE3d T_orig(lidar_orig[idx].R, lidar_orig[idx].p);
+        Sophus::SE3d T_delta = T_opt * T_orig.inverse();
 
-        Sophus::SE3 T_cam_new = T_delta * cam_orig[i];
+        Sophus::SE3d T_cam_new = T_delta * cam_orig[i];
         poses_.push_back(T_cam_new);
     }
 }
@@ -742,8 +742,8 @@ void LvbaSystem::generateDepthWithVoxel()
     std::cout << "[generateDepthWithVoxel] Generating depths for " << N << " images ...\n";
     for (size_t id = 0; id < N; ++id) 
     {
-        const Sophus::SE3& T_W_I_opt = poses_[id];
-        const Eigen::Matrix3d Rwi_opt = T_W_I_opt.rotation_matrix();
+        const Sophus::SE3d& T_W_I_opt = poses_[id];
+        const Eigen::Matrix3d Rwi_opt = T_W_I_opt.so3().matrix();
         const Eigen::Vector3d Pwi_opt = T_W_I_opt.translation();
 
         Rcw_ = Rci_ * Rwi_opt.transpose();
@@ -751,8 +751,8 @@ void LvbaSystem::generateDepthWithVoxel()
         Rcw_all_optimized_.push_back(Rcw_);
         tcw_all_optimized_.push_back(tcw_);
 
-        const Sophus::SE3& T_W_I_orig = poses_before_[id];
-        const Eigen::Matrix3d Rwi_orig = T_W_I_orig.rotation_matrix();
+        const Sophus::SE3d& T_W_I_orig = poses_before_[id];
+        const Eigen::Matrix3d Rwi_orig = T_W_I_orig.so3().matrix();
         const Eigen::Vector3d Pwi_orig = T_W_I_orig.translation();
         Eigen::Matrix3d Rcw_orig = Rci_ * Rwi_orig.transpose();
         Eigen::Vector3d tcw_orig = -Rcw_orig * Pwi_orig + tci_;
